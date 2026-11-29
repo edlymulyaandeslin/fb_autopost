@@ -77,6 +77,20 @@ def post_image(PAGE_ID, PAGE_ACCESS_TOKEN, message):
 	except Exception as e:
         	log_progress(f"Posting failed. ERROR: {e}")
 
+def format_fb_message(raw_caption: str) -> str:
+	# Ubah literal "\\n" dari gsheet menjadi newline asli jika ada
+	text = raw_caption.replace("\\n", "\n").strip()
+
+ 	# Rapikan spasi berlebih per baris tanpa merusak newline
+	lines = [line.strip() for line in text.splitlines()]
+	cleaned = "\n".join(lines)
+
+	# Batasi maksimal 2 newline berturut-turut agar paragraf rapi
+	while "\n\n\n" in cleaned:
+		cleaned = cleaned.replace("\n\n\n", "\n\n")
+
+	return cleaned
+
 
 type = args.type.lower()
 
@@ -86,10 +100,13 @@ if type == "text":
 	unpublished = records.query("post_status == 'unpublished'")
 
 	data_post = unpublished.iloc[0]
+
+	topic = str(data_post["topic"]).strip()
 	data_id = str(data_post["no"]).strip()
-	caption = str(data_post["caption"]).strip()
+	caption = format_fb_message(str(data_post["caption"]).strip())
 
 	log_progress("Post text starting...")
+	log_progress(f"Topic - '{topic}'")
 	post_text(PAGE_ID, PAGE_ACCESS_TOKEN, caption)
 	log_progress("Posting successfully!")
 
