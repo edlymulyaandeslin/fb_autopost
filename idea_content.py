@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 from gemini import idea_from_gemini
-from gsheet import get_all_records, get_last_record, append_records
+from gsheet import get_last_record, append_records
 from utils import log_progress
 
 def brainstorm():
