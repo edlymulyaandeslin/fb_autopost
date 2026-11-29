@@ -12,6 +12,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 class IdeaSchema(BaseModel):
 	no: int
 	topic: str
+	caption: str
 
 def idea_from_gemini(prompt):
 	client = genai.Client(api_key=GEMINI_API_KEY)
@@ -26,6 +27,4 @@ def idea_from_gemini(prompt):
 	)
 
 	data = json.loads(response.text)
-
 	return data
-

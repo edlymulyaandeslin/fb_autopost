@@ -38,13 +38,15 @@ def append_records(items):
 	else:
 		return False
 
-def items_to_rows(items: list[dict], headers: list[str])-> list[list]:
+def items_to_rows(items: list[dict], headers: list[str], post_status="unpublished")-> list[list]:
 	if not items or not headers:
 		return []
 
 	df = pd.DataFrame(items)
 	now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
+	df["post_status"] = post_status
+	df["posted_at"] = ""
 	df["created_at"] = now_str
 
 	return df[headers].values.tolist()
