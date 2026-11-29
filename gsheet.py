@@ -113,6 +113,3 @@ def items_to_rows(items: list[dict], headers: list[str], post_status="unpublishe
 	df["created_at"] = now_str
 
 	return df[headers].values.tolist()
-
-update_status_by_id(1)
-
