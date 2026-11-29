@@ -14,7 +14,7 @@ parser = argparse.ArgumentParser(
 	formatter_class=argparse.RawTextHelpFormatter
 )
 
-parser.add_argument("-t", "--type", required=True, help="Type post formatter: (text/image)")
+parser.add_argument("-t", "--type",  help="Type post formatter: (text/image)", default="text")
 
 args = parser.parse_args()
 
@@ -115,7 +115,7 @@ if type == "text":
 	if success:
 		log_progress("Update status in gsheet completed!")
 
-elif type == "image":
-	log_progress("Post image starting...")
-else:
-	log_progress("Invalid type formatter (text/image)")
+#elif type == "image":
+#	log_progress("Post image starting...")
+#else:
+#	log_progress("Invalid type formatter (text/image)")
